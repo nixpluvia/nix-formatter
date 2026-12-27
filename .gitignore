@@ -1,0 +1,23 @@
+# Dependencies and generated files
+node_modules/
+dist/
+*.vsix
+coverage/
+.vscode-test/
+*.log
+
+# Local settings and credentials
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS metadata
+.DS_Store
+Thumbs.db

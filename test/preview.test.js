@@ -1,0 +1,22 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const { swatch, resolveAlias, preview } = require('../preview')
+test('색상 견본과 일반 값', () => {
+  for (const value of ['#f00', 'red', 'rgb(255,0,0)', 'hsl(0,100%,50%)']) assert.match(swatch(value), /#ff0000/)
+  assert.match(swatch('rgba(255,0,0,0.5)'), /#ff000080/)
+  assert.equal(swatch('12px'), '')
+})
+test('중복 값은 묶고 선언 위치는 모두 보존', () => {
+  const rows = ['a','b'].map(uri => ({uri, line:0, name:'--x', value:'12px'}))
+  const md = preview(rows, new Map(), x => x)
+  assert.equal(md.match(/12px/g).length,1)
+  assert.ok(md.includes('a:1') && md.includes('b:1'))
+})
+test('별칭, 다중 선언 및 순환 참조', () => {
+  const index = new Map([['--x',[{value:'var(--y)'}]],['--y',[{value:'red'}]]])
+  assert.equal(resolveAlias('var(--x)',index),'red')
+  index.get('--y').push({value:'blue'})
+  assert.equal(resolveAlias('var(--x)',index),'var(--y)')
+  index.set('--y',[{value:'var(--x)'}])
+  assert.equal(resolveAlias('var(--x)',index),'var(--x)')
+})

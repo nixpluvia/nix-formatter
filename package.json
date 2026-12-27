@@ -1,0 +1,219 @@
+{
+  "name": "nix-formatter",
+  "version": "0.6.0",
+  "main": "./dist/extension.js",
+  "scripts": {
+    "test": "node --test",
+    "build": "esbuild extension.js --bundle --platform=node --external:vscode --outfile=dist/extension.js",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --skip-license"
+  },
+  "categories": [
+    "Formatters",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "css",
+    "formatter",
+    "property order",
+    "region",
+    "주석",
+    "포맷터"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#101932",
+    "theme": "dark"
+  },
+  "author": "nixpluvia",
+  "license": "UNLICENSED",
+  "description": "CSS 속성을 정렬하고 한 줄과 여러 줄을 전환합니다. 주석과 region을 만들고 일반 스타일, 인터랙션, 미디어 쿼리를 그룹별로 정리합니다.",
+  "dependencies": {
+    "colord": "^2.9.3",
+    "ignore": "^7.0.14",
+    "postcss": "^8.5.35",
+    "postcss-selector-parser": "^7.2.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2"
+  },
+  "publisher": "nixpluvia",
+  "displayName": "nix-formatter",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "nixFormatter.sort",
+        "title": "nix-formatter: 속성 순서 정렬"
+      },
+      {
+        "command": "nixFormatter.toggle",
+        "title": "nix-formatter: 한 줄 / 여러 줄 전환"
+      },
+      {
+        "command": "nixFormatter.group",
+        "title": "nix-formatter: 주석 그룹 정리"
+      },
+      {
+        "command": "nixFormatter.template",
+        "title": "nix-formatter: 전체 주석 틀 삽입"
+      },
+      {
+        "command": "nixFormatter.wrap",
+        "title": "nix-formatter: 선택 영역을 region으로 감싸기"
+      },
+      {
+        "command": "nixFormatter.start",
+        "title": "nix-formatter: region 시작 삽입"
+      },
+      {
+        "command": "nixFormatter.end",
+        "title": "nix-formatter: region 종료 삽입"
+      },
+      {
+        "command": "nixFormatter.category",
+        "title": "nix-formatter: 분류그룹 삽입"
+      },
+      {
+        "command": "nixFormatter.interaction",
+        "title": "nix-formatter: interaction 삽입"
+      },
+      {
+        "command": "nixFormatter.media",
+        "title": "nix-formatter: media 삽입"
+      },
+      {
+        "command": "nixFormatter.shortcuts",
+        "title": "nix-formatter: 단축키 설정 열기"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "nixFormatter.sort",
+        "key": "ctrl+alt+j ctrl+a",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.toggle",
+        "key": "ctrl+alt+j ctrl+s",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.group",
+        "key": "ctrl+alt+j ctrl+d",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.template",
+        "key": "ctrl+alt+j ctrl+q",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.wrap",
+        "key": "ctrl+alt+j ctrl+x",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.start",
+        "key": "ctrl+alt+j ctrl+z",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.end",
+        "key": "ctrl+alt+j ctrl+c",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.category",
+        "key": "ctrl+alt+j ctrl+w",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.interaction",
+        "key": "ctrl+alt+j ctrl+e",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.media",
+        "key": "ctrl+alt+j ctrl+r",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.sort",
+        "key": "alt+shift+f1",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.toggle",
+        "key": "alt+shift+f2",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.group",
+        "key": "alt+shift+f3",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.template",
+        "key": "alt+shift+f4",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.wrap",
+        "key": "alt+shift+f5",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.start",
+        "key": "alt+shift+f6",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.end",
+        "key": "alt+shift+f7",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.category",
+        "key": "alt+shift+f8",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.interaction",
+        "key": "alt+shift+f9",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      },
+      {
+        "command": "nixFormatter.media",
+        "key": "alt+shift+f10",
+        "when": "editorTextFocus && editorLangId == css && !editorReadonly"
+      }
+    ],
+    "configuration": {
+      "title": "nix-formatter",
+      "properties": {
+        "nixFormatter.propertyOrder": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "우선 정렬할 속성 또는 속성군 이름 (예: position, display, margin)"
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onLanguage:css"
+  ],
+  "files": [
+    "dist/extension.js",
+    "icon.png",
+    "ThirdPartyNotices.txt",
+    "readme.md",
+    "changelog.md"
+  ]
+}
